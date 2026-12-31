@@ -1,0 +1,40 @@
+# 构建产物
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.cache
+*.log
+*.tlog
+*.lastbuildstate
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.csproj.user
+*.DotSettings.user
+
+# NuGet / 测试
+packages/
+[Tt]est[Rr]esult*/
+*.coverage
+*.trx
+
+# 系统及临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+*.tmp
+*.bak
