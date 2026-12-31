@@ -35,6 +35,12 @@ namespace CommTool
             }
             catch { }
             try { TryDelete(Path.Combine(UpdateDir, "updater.exe")); } catch { }
+            try
+            {
+                if (Directory.Exists(UpdateDir))
+                    foreach (string f in Directory.GetFiles(UpdateDir, "*.part")) TryDelete(f);
+            }
+            catch { }
         }
 
         /// <summary>

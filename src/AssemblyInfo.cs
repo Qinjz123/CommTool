@@ -14,6 +14,6 @@ using System.Runtime.InteropServices;
 [assembly: NeutralResourcesLanguage("zh-CN")]
 
 // 版本号以这里为唯一来源：三位主.次.修订，界面上的 Tools.Ver 由 AssemblyVersion 生成。
-[assembly: AssemblyVersion("1.0.2.0")]
-[assembly: AssemblyFileVersion("1.0.2.0")]
-[assembly: AssemblyInformationalVersion("1.0.2")]
+[assembly: AssemblyVersion("1.0.3.0")]
+[assembly: AssemblyFileVersion("1.0.3.0")]
+[assembly: AssemblyInformationalVersion("1.0.3")]

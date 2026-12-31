@@ -22,8 +22,8 @@ namespace CommTool
             string dir = Path.GetDirectoryName(destPath);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
 
-            string part = destPath + ".part";
-            TryDelete(part);
+            // 每次下载用独立的临时文件名，避免上一次没退干净的下载还占着同名文件
+            string part = destPath + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".part";
             TryDelete(destPath);
 
             DateTime lastPost = DateTime.MinValue;
@@ -102,7 +102,9 @@ namespace CommTool
                 throw new Exception("下载的文件版本（" + fv + "）并不比当前版本新。");
             }
 
-            File.Move(part, destPath);
+            // 用覆盖复制而不是 Move：若另一个下载任务刚好先一步落盘，也不会因目标已存在而失败
+            try { File.Copy(part, destPath, true); }
+            finally { TryDelete(part); }
             return destPath;
         }
 

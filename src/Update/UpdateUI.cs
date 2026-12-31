@@ -205,13 +205,22 @@ namespace CommTool
             var pct = Ui.Txt("", 11.5, false, true, true);
             var body = Ui.Col(10, bar, Ui.Bar(stat, pct));
 
+            // 同一时间只允许一个下载：先把上一次没结束的任务取消掉
+            if (_cts != null) { try { _cts.Cancel(); } catch { } _cts = null; }
             var cts = new CancellationTokenSource();
             _cts = cts;
 
             var foot = Ui.Bar(null, Ui.Btn("取消", (s, e) => { try { cts.Cancel(); } catch { } }));
+            // 点 × / 点遮罩 / 按 Esc 关闭弹窗时同样取消下载，否则后台还在写临时文件，重试会冲突
             Overlay.ShowEx("正在下载更新",
                 info.Tag + (info.Size > 0 ? " · " + FormatSize(info.Size) : ""),
-                body, foot, 460, 0, false);
+                body, foot, 460, 0, false,
+                () =>
+                {
+                    if (_cts != cts) return;
+                    _cts = null;
+                    try { cts.Cancel(); } catch { }
+                });
 
             Task.Run(() =>
             {

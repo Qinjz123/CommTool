@@ -20,6 +20,7 @@ namespace CommTool
         TextBox _search;
         Grid _root;
         Border _overlay, _shell, _titleBar, _sidebar;
+        Action _overlayClose;
         Button _btnMax;
         bool _max;
         bool _startMax;
@@ -520,7 +521,7 @@ namespace CommTool
         }
 
         // ---------------- 遮罩弹窗 ----------------
-        public void ShowOverlay(FrameworkElement card)
+        public void ShowOverlay(FrameworkElement card, Action onClose = null)
         {
             HideOverlay();
             var bg = new Border { Background = new SolidColorBrush(Color.FromArgb(0x8C, 0, 0, 0)) };
@@ -529,6 +530,7 @@ namespace CommTool
             card.VerticalAlignment = VerticalAlignment.Center;
             Grid.SetRowSpan(bg, _root.RowDefinitions.Count);
             _overlay = bg;
+            _overlayClose = onClose;
             _root.Children.Add(bg);
             bg.MouseLeftButtonDown += (s, e) => { if (e.OriginalSource == bg) HideOverlay(); };
         }
@@ -536,8 +538,11 @@ namespace CommTool
         public void HideOverlay()
         {
             if (_overlay == null) return;
+            var onClose = _overlayClose;
+            _overlayClose = null;
             _root.Children.Remove(_overlay);
             _overlay = null;
+            if (onClose != null) { try { onClose(); } catch { } }
         }
 
         public bool HasOverlay { get { return _overlay != null; } }

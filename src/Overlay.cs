@@ -38,7 +38,7 @@ namespace CommTool
         /// 通用弹窗：宽度固定、高度可选（0 = 由内容决定）。bodyScroll = false 时内容自己滚、
         /// 弹窗整体高度固定 —— 底部按钮永远在可见位置。
         /// </summary>
-        public static void ShowEx(string title, string sub, FrameworkElement body, FrameworkElement foot, double width, double height, bool bodyScroll)
+        public static void ShowEx(string title, string sub, FrameworkElement body, FrameworkElement foot, double width, double height, bool bodyScroll, Action onClose = null)
         {
             var shell = ShellWindow.Instance;
             if (shell == null) return;
@@ -86,7 +86,7 @@ namespace CommTool
             Ui.Res(card, Border.BackgroundProperty, Theme.KSurface);
             Ui.Res(card, Border.BorderBrushProperty, Theme.KLine);
             card.Child = inner;
-            shell.ShowOverlay(card);
+            shell.ShowOverlay(card, onClose);
         }
 
         /// <summary>自绘提示框，替掉系统的 MessageBox（浅色 Win32 灰框在深色界面里太跳）。</summary>
